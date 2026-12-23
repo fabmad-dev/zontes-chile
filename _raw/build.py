@@ -90,7 +90,7 @@ def footer():
 <div><h3>Modelos</h3><ul class="ftr__models">{links}</ul></div>
 <div><h3>Sitio</h3><ul><li><a href="/distribuidores/">Distribuidores</a></li><li><a href="/mantenciones/">Mantenciones y garantía</a></li><li><a href="/nosotros/">Nosotros</a></li><li><a href="/contacto/">Contacto</a></li><li><a href="/derechos/">Derechos del consumidor</a></li></ul></div>
 <div><h3>Contacto</h3><ul class="ftr__ct">{ci("mail",'<a href="mailto:contacto@imoto.cl">contacto@imoto.cl</a>')}{ci("phone","Venta de repuestos: +56 2 2916 7889")}{ci("chat",'<a href="https://wa.me/56966893098" rel="noopener">WhatsApp +56 9 6689 3098</a>')}{ci("pin","Casa matriz: Argomedo 363, Santiago")}</ul></div>
-</div><div class="wrap ftr__bar"><span>© Zontes Chile · Sitio desarrollado por <a href="https://nodialab.app" rel="noopener">Nodialab.app</a></span><a href="#top">Volver arriba ↑</a></div></footer>
+</div><div class="wrap ftr__bar"><span>© Zontes Chile · Sitio desarrollado por <a href="https://fabianmc.dev" rel="noopener">fabianmc.dev</a></span><a href="#top">Volver arriba ↑</a></div></footer>
 <script src="/js/app.js" defer></script></body></html>'''
 
 def price_html(m):
