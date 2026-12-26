@@ -20,11 +20,41 @@ STATIC={ # slug -> {colorid:(name,hex,path)}
  'zt200-g1':{'blue':('Azul mate','#3a5a73','_src/cl/zt200-g1/辐条轮磨砂古蓝-4.png'),'gold':('Negro / dorado','#2a2620','_src/cl/zt200-g1/辐条轮黑金-1.png')},
 }
 def PC(slug,c):
+    if slug=='zt368t-g': return 0  # el cuadro 9 de este set es de frente
     return 9 if (slug,c)==('zt703-rr','silver') else POSTER.get(slug,9)
 POSTER=json.load(open(R+'data/poster.json')) if os.path.exists(R+'data/poster.json') else {}
 CL={'zt703-rr':'zt703-rr-super-sport','zt703-f':'zt703-f','zt368t-e':'zt368t-e','zt368t-g':'zt368t-g-scooter-adv','zt350-t2':'zt350-t2','zt200-u1':'zt200-u1','zt200-g1':'zt200-g1','zt350-gk':'zt350-gk','zt350t-e':'zt350t-e','zt350t-m':'../ext/zt350t-m','zt200-z2':'../ext/zt200-z2'}
 GL={'zt703-rr':'703rr','zt703-f':'703f','zt368t-e':'368e','zt368t-g':None,'zt350-t2':None,'zt200-u1':None,'zt200-g1':None,'zt350-gk':None,'zt350t-e':None,'zt350t-m':None,'zt200-z2':None}
 BAD=re.compile(r'(SALTO|升仕|pista|PORTADA|recorte|Gemini|Captura|Carrusel|^Car\d|TH3|Rain|Rider|Road|hig_deep|light|mvbg|Point|mv703|YB\d|MS\d|^BLB|brembo|703FJLY|FJLY|CG2\.jpg|^CG2-1|703FBS|BGYG5|BGY|^CG5)',re.I)
+def deshadow(im):
+    # quita la sombra/piso blanquecino de los recortes de las tarjetas (solo parte baja)
+    import numpy as np
+    a=np.array(im.convert('RGBA')).astype(int); h=a.shape[0]
+    y=np.arange(h)[:,None]; A=a[...,3]; lo=a[...,:3].min(2); hi=a[...,:3].max(2)
+    soft=((y>h*.55)&(A<200)&(lo>150))|((y>h*.8)&(A<110))
+    A[soft]=0
+    floor=(y>h*.84)&(lo>195)&(hi-lo<25)
+    floor|=(y>h*.88)&(hi-lo<20)&((lo>110)|((lo>50)&(A<235)))  # línea de contacto bajo las ruedas
+    while True:
+        t=np.pad(A<20,1,constant_values=True)
+        new=floor&(A>=20)&(t[:-2,1:-1]|t[2:,1:-1]|t[1:-1,:-2]|t[1:-1,2:])
+        if not new.any(): break
+        A[new]=0
+    # líneas sueltas de menos de 6 px de alto en la base
+    o=A>=20; e=o.copy()
+    for k in range(1,6): e[:-k]&=o[k:]; e[-k:]=False
+    keep=e.copy()
+    for k in range(1,6): keep[k:]|=e[:-k]
+    A[(y>h*.9)&~keep]=0
+    # restos sueltos: todo trozo desconectado que viva solo en la franja inferior
+    o=A>=20; main=o&(y<=h*.85)
+    while True:
+        g=main.copy(); g[1:]|=main[:-1]; g[:-1]|=main[1:]; g[:,1:]|=g[:,:-1].copy(); g[:,:-1]|=g[:,1:].copy(); g&=o
+        if g.sum()==main.sum(): break
+        main=g
+    A[o&~main]=0
+    out=Image.fromarray(a.astype('uint8'),'RGBA')
+    return out.crop(out.getchannel('A').point(lambda v:255 if v>20 else 0).getbbox())
 def norm_frame(args):
     src,dst,box=args
     im=Image.open(src).convert('RGBA').crop(box).resize((1280,720),Image.LANCZOS)
@@ -76,7 +106,7 @@ def main():
         meta[slug]={'frames':37,'colors':[{'id':c,'name':n,'hex':h,'start':PC(slug,c)} for c,(n,h) in cols.items()]}
         # PNG for quote
         im=Image.open(f'{d}/360/{list(cols)[0]}/{PC(slug,list(cols)[0]):02d}.webp').convert('RGBA'); im=im.crop(im.getchannel('A').point(lambda v:255 if v>20 else 0).getbbox())
-        im.thumbnail((900,900)); im.save(f'{d}/cut.png',optimize=True)
+        im=deshadow(im); im.thumbnail((900,900)); im.save(f'{d}/cut.png',optimize=True)
         print(slug,'360 ok',box)
     for slug,cols in STATIC.items():
         d=OUT+slug; os.makedirs(d+'/stage',exist_ok=True)
@@ -84,7 +114,7 @@ def main():
             im=Image.open(R+p).convert('RGBA'); im.thumbnail((2400,2400))
             trim_fit(im).save(f'{d}/stage/{c}.webp','WEBP',quality=88)
         first=list(cols)[0]
-        im=Image.open(R+list(cols.values())[0][2]).convert('RGBA'); im.thumbnail((2000,2000)); im=im.crop(im.getchannel('A').point(lambda v:255 if v>20 else 0).getbbox()); im.thumbnail((900,900)); im.save(f'{d}/cut.png',optimize=True)
+        im=Image.open(R+list(cols.values())[0][2]).convert('RGBA'); im.thumbnail((2000,2000)); im=im.crop(im.getchannel('A').point(lambda v:255 if v>20 else 0).getbbox()); im=deshadow(im); im.thumbnail((900,900)); im.save(f'{d}/cut.png',optimize=True)
         meta.setdefault(slug,{})['frames']=0; meta[slug]['colors']=[{'id':c,'name':n,'hex':h} for c,(n,h,p) in cols.items()]
     # gallery
     for slug in CL:

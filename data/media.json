@@ -474,25 +474,25 @@
     "id": "black",
     "name": "Negro",
     "hex": "#17181b",
-    "start": 9
+    "start": 0
    },
    {
     "id": "mechgrey",
     "name": "Gris mecánico",
     "hex": "#aeb4ba",
-    "start": 9
+    "start": 0
    },
    {
     "id": "green",
     "name": "Verde",
     "hex": "#4c5a45",
-    "start": 9
+    "start": 0
    },
    {
     "id": "brown",
     "name": "Café mate",
     "hex": "#9b8a73",
-    "start": 9
+    "start": 0
    }
   ],
   "fotos": [
