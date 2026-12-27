@@ -320,7 +320,7 @@ def about():
     w('nosotros/index.html',head('Nosotros · Zontes Chile','Quién es Zontes y quién la importa y respalda en Chile.')+header('/nosotros/')+body+footer())
 
 def contact():
-    body=f'''<section class="page-h"><div class="wrap"><span class="chip">Hablemos</span><h1>Contacto</h1><p class="lead">Escríbenos o visita una sucursal de Importadora Imoto en Santiago.</p></div></section>
+    body=f'''<section class="abh abh--sm"><img src="/img/zt350-t2/g/03.webp" alt="Piloto en una Zontes ZT350-T2 en un campo con cerros al fondo" fetchpriority="high"><div class="wrap"><span class="chip">{ic("chat")}Hablemos</span><h1>Contacto</h1><p>Escríbenos o visita una sucursal de Importadora Imoto en Santiago.</p><div class="cta-row"><a class="btn btn--acc" href="#cotizar">{ic("mail")}Escríbenos</a><a class="btn btn--glass" href="https://wa.me/56966893098" target="_blank" rel="noopener">{ICON_WA}WhatsApp</a></div></div></section>
 <section class="sec sec--tight"><div class="wrap cgrid">
 <article class="ccard"><h3>{ic("wrench","ic--h")}Venta de repuestos</h3><p><a href="mailto:contacto@imoto.cl">contacto@imoto.cl</a></p><p>WhatsApp <a href="https://wa.me/56966893098" rel="noopener">+56 9 6689 3098</a></p><p>Teléfono <a href="tel:+disabled">+56 2 2916 7889</a></p></article>
 <article class="ccard"><h3>{ic("shield","ic--h")}Postventa</h3><p><a href="mailto:solicitudpostventa@imoto.cl">solicitudpostventa@imoto.cl</a></p></article>
@@ -329,7 +329,10 @@ def contact():
 <article class="ccard"><h3>{ic("pin","ic--h")}Sucursal Lira</h3><p>Lira 669, Santiago</p><p><a href="mailto:motocicletaslira1@imoto.cl">motocicletaslira1@imoto.cl</a><br><a href="mailto:richard.meneses@imoto.cl">richard.meneses@imoto.cl</a></p><p>+562 2916 7931 / +569 6907 0930</p></article>
 </div></section>'''
     body=body.replace('href="tel:+disabled"','href="tel:+56229167889"')
-    w('contacto/index.html',head('Contacto · Zontes Chile','Contacto de Importadora Imoto: ventas, repuestos y postventa Zontes en Chile.')+header('/contacto/')+body+quote_section(None,None).replace('Cotiza tu Zontes','Escríbenos')+footer())
+    side=f'<figure class="ctf rv"><img src="/img/zt350-gk/g/10.webp" alt="Motociclista junto a una Zontes ZT350-GK al atardecer" loading="lazy"><figcaption><h2>Escríbenos</h2><p>Cuéntanos qué modelo te interesa y tu región. Tu mensaje llega a Imoto, importador oficial de Zontes en Chile.</p></figcaption></figure>'
+    form=quote_section(None,None).replace('<div class="quote__head"><h2>Cotiza tu Zontes</h2>\n</div>',side).replace('Enviar cotización','Enviar mensaje')
+    assert 'class="ctf' in form
+    w('contacto/index.html',head('Contacto · Zontes Chile','Contacto de Importadora Imoto: ventas, repuestos y postventa Zontes en Chile.')+header('/contacto/')+body+form+footer())
 
 def derechos():
     body='''<section class="page-h"><div class="wrap"><span class="chip">Consumidor</span><h1>Derechos y garantías del consumidor</h1><p class="lead">Resumen de lo publicado por zontes.cl. Para el texto completo consulta el sitio original y la Ley N° 19.496.</p></div></section>

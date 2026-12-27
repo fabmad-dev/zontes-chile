@@ -209,3 +209,18 @@ sup a{color:var(--acc);text-decoration:none;font-weight:700}
 @supports (animation-timeline:view()){.rv{animation:abin linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
 @keyframes abin{from{opacity:0;translate:0 36px}}
 @media(prefers-reduced-motion:reduce){.rv,.abh>img{animation:none}.abt img{transition:none}}
+
+/* contacto */
+.abh--sm{min-height:clamp(360px,52vh,520px)}
+.btn--glass{background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.45);color:#fff;backdrop-filter:blur(6px)}
+.abh .btn .ic,.abh .btn svg{width:18px;height:18px;margin-right:8px}
+.abh .cta-row{margin-top:20px}
+.cgrid{display:flex;flex-wrap:wrap}
+.ccard{flex:1 1 300px;transition:translate .25s,box-shadow .25s}
+.ccard:hover{translate:0 -4px;box-shadow:0 14px 30px rgb(20 22 26/.1)}
+.ctf{position:relative;margin:0;align-self:stretch;min-height:380px;border-radius:20px;overflow:hidden;color:#fff;background:#14161a}
+.ctf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.ctf figcaption{position:absolute;inset:auto 0 0;padding:80px 28px 28px;background:linear-gradient(0deg,rgb(10 12 16/.92),transparent)}
+.ctf h2{color:#fff;margin:0 0 .3em}
+.ctf p{margin:0;max-width:44ch}
+@media(prefers-reduced-motion:reduce){.ccard{transition:none}}
