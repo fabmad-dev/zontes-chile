@@ -170,3 +170,12 @@ document.querySelectorAll('[role=tab]').forEach(t=>t.addEventListener('click',()
  d.addEventListener('click',e=>{if(e.target===d)close()});
  d.addEventListener('cancel',()=>{try{sessionStorage.setItem('popup','1')}catch(e){}});
  setTimeout(()=>{if(!d.open)d.showModal()},600)})();
+
+/* contadores de la página Nosotros */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+    const el=e.target,n=+el.dataset.count;let t0;
+    const step=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step)}),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+}

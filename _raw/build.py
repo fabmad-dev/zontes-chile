@@ -90,7 +90,7 @@ def footer():
 <div><h3>Modelos</h3><ul class="ftr__models">{links}</ul></div>
 <div><h3>Sitio</h3><ul><li><a href="/distribuidores/">Distribuidores</a></li><li><a href="/mantenciones/">Mantenciones y garantía</a></li><li><a href="/nosotros/">Nosotros</a></li><li><a href="/contacto/">Contacto</a></li><li><a href="/derechos/">Derechos del consumidor</a></li></ul></div>
 <div><h3>Contacto</h3><ul class="ftr__ct">{ci("mail",'<a href="mailto:contacto@imoto.cl">contacto@imoto.cl</a>')}{ci("phone","Venta de repuestos: +56 2 2916 7889")}{ci("chat",'<a href="https://wa.me/56966893098" rel="noopener">WhatsApp +56 9 6689 3098</a>')}{ci("pin","Casa matriz: Argomedo 363, Santiago")}</ul></div>
-</div><div class="wrap ftr__bar"><span>© Zontes Chile · Sitio desarrollado por <a href="https://fabianmc.dev" rel="noopener">fabianmc.dev</a></span><a href="#top">Volver arriba ↑</a></div></footer>
+</div><div class="wrap ftr__bar"><span>© Zontes Chile · Sitio desarrollado por <a href="https://fabianmc.dev" target="_blank" rel="noopener">fabianmc.dev</a></span><a href="#top">Volver arriba ↑</a></div></footer>
 <script src="/js/app.js" defer></script></body></html>'''
 
 def price_html(m):
@@ -292,19 +292,31 @@ def maint_page():
     w('mantenciones/index.html',head('Mantenciones y garantía · Zontes Chile','Valores de mantención por kilometraje y condiciones de garantía de las motos Zontes en Chile.')+header('/mantenciones/')+body+footer())
 
 def about():
-    body='''<section class="page-h"><div class="wrap"><span class="chip">Marca</span><h1>Nosotros</h1><p class="lead">Zontes es una marca china de motocicletas que llega a Chile de la mano de Importadora Imoto S.A.</p></div></section>
-<section class="sec sec--tight"><div class="wrap split"><div><span class="chip">La marca</span><h2>Zontes y Tayo</h2>
+    img=lambda src,alt,extra='loading="lazy"': f'<img src="/img/{src}.webp" alt="{alt}" {extra}>'
+    chip=lambda i,t: f'<span class="chip">{ic(i)}{t}</span>'
+    stats=''.join(f'<li><b data-count="{n}">{n}</b><span>{t}</span></li>' for n,t in [(256,'patentes de apariencia'),(121,'patentes de modelos de utilidad'),(36,'patentes de invención'),(3,'veces Premio de Innovación Tecnológica de Guangdong')])
+    tiles=''.join(f'<a class="abt rv" href="/modelos/{sl}/">{img(src,alt)}<span><b>{t}</b><small>{BYSLUG[sl]["name"] if "name" in BYSLUG[sl] else sl.upper()}</small></span></a>' for sl,src,t,alt in [
+        ('zt703-rr','zt703-rr/g/08','Sport','ZT703-RR tomando una curva'),
+        ('zt703-f','zt703-f/g/05','Adventure','ZT703-F en carretera'),
+        ('zt368t-e','zt368t-e/g/01','Scooter','ZT368T-E en la ciudad'),
+        ('zt350-gk','zt350-gk/g/12','Scrambler','ZT350-GK frente a la ciudad')])
+    body=f'''<section class="abh">{img("zt703-rr/g/14","Piloto en una Zontes ZT703-RR en un camino entre bosques",'fetchpriority="high"')}<div class="wrap">{chip("star","Marca")}<h1>Nosotros</h1><p>Zontes es una marca china de motocicletas que llega a Chile de la mano de Importadora Imoto S.A.</p></div></section>
+<section class="sec"><div class="wrap abr"><div class="rv">{chip("award","La marca")}<h2>Zontes y Tayo</h2>
 <p>Zontes es una de las marcas de Guangdong Tayo Motorcycle Technology Co., Ltd., una empresa conjunta sino-extranjera fundada en 2003 y con certificación aduanera AEO de nivel superior. Se dedica a motocicletas de mediana y gran cilindrada y a minicarros.</p>
-<p>Su tesis de desarrollo es la invención y la innovación: cuenta con 256 patentes de apariencia, 121 de modelos de utilidad y 36 de invención, y ha recibido tres veces el Premio de Innovación Tecnológica de Guangdong.</p>
-<p class="note">Fuente: “Company profile” en zontes.com (sitio global, versión en inglés), resumido y traducido.</p></div>
-<div><span class="chip">En Chile</span><h2>Importadora Imoto S.A.</h2>
+<p>Su tesis de desarrollo es la invención y la innovación.</p></div>
+<figure class="abf rv">{img("zt703-f/g/04","Motor de la ZT703-F")}</figure></div>
+<div class="wrap"><ul class="abs">{stats}</ul><p class="note">Fuente: “Company profile” en zontes.com (sitio global, versión en inglés), resumido y traducido.</p></div></section>
+<section class="sec sec--alt"><div class="wrap abr abr--inv"><figure class="abf rv">{img("zt350-t2/g/04","ZT350-T2 al atardecer junto al agua")}</figure>
+<div class="rv">{chip("globe","En Chile")}<h2>Importadora Imoto S.A.</h2>
 <p>En Chile, Zontes es importada y respaldada por Importadora Imoto S.A., que ofrece la garantía extendida o voluntaria.</p>
-<p>Casa matriz: Argomedo 363, Santiago. Sucursales en Carmen 754 y Lira 669, Santiago.</p>
+<ul class="abl"><li>{ic("pin")}<span><b>Casa matriz</b>Argomedo 363, Santiago</span></li><li>{ic("pin")}<span><b>Sucursales</b>Carmen 754 y Lira 669, Santiago</span></li></ul>
 <div class="cta-row"><a class="btn btn--acc" href="/distribuidores/">Red de distribuidores</a><a class="btn btn--line" href="/contacto/">Contacto</a></div></div></div></section>
-<section class="sec sec--alt"><div class="wrap"><div class="sec__h"><h2>ZONTES SMART</h2></div>
-<p class="lead">La app ZONTES SMART permite controlar la moto desde el teléfono, según el modelo. Los modelos mayores incorporan llave inteligente, conectividad Bluetooth y Screen Mirroring.</p>
-<p class="note">Fuente: ficha del ZT703-RR en zontes.com y fichas PDF de zontes.cl. La disponibilidad de funciones varía por modelo; revisa la ficha de cada uno.</p></div></section>'''
-    body=body.replace('<h2>Zontes y Tayo</h2>',ic('award','ic--h')+'<h2>Zontes y Tayo</h2>').replace('<h2>Importadora Imoto S.A.</h2>',ic('globe','ic--h')+'<h2>Importadora Imoto S.A.</h2>').replace('<h2>ZONTES SMART</h2>',ic('phone-app','ic--h')+'<h2>ZONTES SMART</h2>')
+<section class="sec"><div class="wrap"><div class="sec__h rv"><h2>La gama en Chile</h2></div><div class="abg">{tiles}</div>
+<div class="cta-row"><a class="btn btn--line" href="/modelos/">Ver los {len(M)} modelos</a></div></div></section>
+<section class="sec sec--alt"><div class="wrap abr"><div class="rv">{chip("phone-app","Conectividad")}<h2>ZONTES SMART</h2>
+<p>La app ZONTES SMART permite controlar la moto desde el teléfono, según el modelo. Los modelos mayores incorporan llave inteligente, conectividad Bluetooth y Screen Mirroring.</p>
+<p class="note">Fuente: ficha del ZT703-RR en zontes.com y fichas PDF de zontes.cl. La disponibilidad de funciones varía por modelo; revisa la ficha de cada uno.</p></div>
+<figure class="abf abf--app rv">{img("zt703-rr/g/39","Pantallas de la app ZONTES SMART en dos teléfonos")}</figure></div></section>'''
     w('nosotros/index.html',head('Nosotros · Zontes Chile','Quién es Zontes y quién la importa y respalda en Chile.')+header('/nosotros/')+body+footer())
 
 def contact():
