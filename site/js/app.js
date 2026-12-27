@@ -25,7 +25,19 @@ if(st&&window.MODEL){
  const url=(c,i)=>`${B}/img/${slug}/360/${c}/${String(((i%N)+N)%N).padStart(2,'0')}.webp`;
  const preload=c=>{if(!N||cache[c])return;cache[c]=[...Array(N)].map((_,i)=>{const im=new Image();im.src=url(c,i);return im})};
  const name=$('#color-name');
+ /* la ficha toma el color elegido (solo si hay variantes); en bicolores manda el tono que no es negro */
+ const main=$('main'),TONE={rojo:'#c8102e',naranja:'#e8601c',dorado:'#c9a227',azul:'#1f5fa8',verde:'#4c6b3c'};
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lum=h=>rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0);
+ const ratio=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return(x+.05)/(y+.05)};
+ const fit=(h,bg,min,to)=>{let c=h;for(let t=.05;ratio(c,bg)<min&&t<=1;t+=.05)c='#'+rgb(h).map((v,i)=>Math.round(v+(rgb(to)[i]-v)*t).toString(16).padStart(2,'0')).join('');return c};
+ function tint(c){if(M.colors.length<2||!main)return;
+  const n=c.name.toLowerCase(),h=TONE[Object.keys(TONE).find(k=>n.includes(k))]||c.hex,fill=fit(h,'#ffffff',1.7,'#000000'),hi=lum(h)<.03?'#c4c8ce':fit(h,'#15181d',3,'#ffffff'); /* 3:1 basta para título grande; negro = plata */
+  const on=x=>ratio(x,'#ffffff')>=ratio(x,'#14161a')?'#ffffff':'#14161a';
+  for(const[k,v]of Object.entries({yel:fill,acc:fill,on:on(fill),yt:fit(h,'#f4f3ee',4.5,'#000000'),hi,'on-hi':on(hi)}))main.style.setProperty('--'+k,v);
+  main.classList.add('tinted')}
+ tint(color);
  function setColor(c){color=M.colors.find(x=>x.id===c);frame=color.start||0;name.textContent=color.name;
+  tint(color);
   $$('.sw').forEach(s=>s.setAttribute('aria-pressed',s.dataset.color===c));
   buf.set(N?url(c,frame):`${B}/img/${slug}/stage/${c}.webp`,`${M.name} color ${color.name}`);
   if(N)preload(c)}

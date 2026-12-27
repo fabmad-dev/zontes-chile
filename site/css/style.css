@@ -237,3 +237,9 @@ sup a{color:var(--acc);text-decoration:none;font-weight:700}
 .hero__txt h1{font-size:min(clamp(2.8rem,8vw,6.2rem),20cqw)}
 .hero__price{gap:8px 16px}.hero__price .price strong{font-size:clamp(2.6rem,13cqw,3.6rem);line-height:1}.hero__price .chip--tag{font-size:.9rem;padding:.45em 1em}
 .hero__price:has(s) .price{display:contents}.hero__price .price s{color:inherit;margin:0}.hero__price:has(s) .price strong{flex-basis:100%}
+/* ficha teñida con el color elegido */
+.tinted .hero__txt h1{color:var(--hi)}.tinted .hero__txt .chip--ink{border-color:var(--hi)}
+.tinted .hero__txt .chip--tag,.tinted .hero__txt .btn--ink{background:var(--hi);color:var(--on-hi)}.tinted .hero__txt .btn--line-ink{border-color:var(--hi)}
+.tinted .sec__h h2{color:var(--yt)}
+.tinted .chip--tag,.tinted .chip--btn[aria-pressed=true],.tinted .btn--acc,.tinted .tabs [role=tab][aria-selected=true],.tinted .ic--h,.tinted .ic--kf,.tinted .ic--feat,.tinted .ic--lg{color:var(--on)}
+.tinted .hero__txt h1,.tinted .sec__h h2,.tinted .hero__txt .btn,.tinted .hero__txt .chip,.tinted .ic,.tinted .btn--acc{transition:color .3s,background-color .3s,border-color .3s}
