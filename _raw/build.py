@@ -117,10 +117,21 @@ def model_options(sel=None):
 def region_options():
     return '<option value="">Región</option>'+''.join(f'<option>{r}</option>' for r in REGIONS)
 
-def quote_section(sel,img):
+# foto junto al formulario de cada ficha: (nº en la galería, encuadre horizontal)
+QFOTO={'zt200-g1':('03','30%'),'zt200-u1':('00','80%'),'zt350-gk':('12','45%'),'zt350-t2':('00','40%'),'zt350t-e':('00','65%'),
+       'zt368t-e':('01','55%'),'zt368t-g':('02','50%'),'zt703-f':('05','52%'),'zt703-rr':('14','72%')}
+
+def quote_section(sel,foto=None,title=None,text=None,btn='Enviar cotización'):
+    if sel in BYSLUG:
+        name=E(BYSLUG[sel]["name"]); title=title or f'Cotiza tu {name}'
+        text=text or f'Déjanos tus datos y tu región para cotizar la {name}.'
+        n,pos=QFOTO.get(sel,(None,'50%'))
+        foto=foto or (f'/img/{sel}/g/{n}.webp' if n else f'/img/{sel}/cut.png')
+        alt=f'Zontes {name}'
+    else: pos,alt='78%','Motociclista junto a una Zontes ZT350-GK al atardecer'
+    cls=' ctf--cut' if foto.endswith('cut.png') else ''
     return f'''<section class="sec sec--quote" id="cotizar"><div class="wrap quote">
-<div class="quote__head"><h2>Cotiza tu {E(BYSLUG[sel]["name"]) if sel in BYSLUG else "Zontes"}</h2>
-{f'<img class="quote__moto" src="{img}" alt="{E(BYSLUG[sel]["name"])}" width="900" height="500" loading="lazy">' if img else ''}</div>
+<figure class="ctf{cls} rv"><img src="{foto}" alt="{alt}" style="object-position:{pos} 50%" loading="lazy"><figcaption><h2>{title or "Cotiza tu Zontes"}</h2><p>{text or ""}</p></figcaption></figure>
 <form class="form" id="quote-form" data-fixed="{sel or ""}" novalidate>
 <label>Nombre<input name="nombre" autocomplete="name" required></label>
 <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
@@ -128,7 +139,7 @@ def quote_section(sel,img):
 <label>Región<select name="region" required>{region_options()}</select></label>
 <label>Modelo<select name="modelo" id="quote-model" required>{model_options(sel)}</select></label>
 <label>Mensaje (opcional)<textarea name="mensaje" rows="3"></textarea></label>
-<input class="hp" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn--acc btn--lg" type="submit">Enviar cotización</button>
+<input class="hp" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn--acc btn--lg" type="submit">{btn}</button>
 <p class="form__note" role="status" aria-live="polite" id="quote-status">Tu solicitud llega directamente a Imoto, importador oficial de Zontes en Chile.</p>
 </form></div></section>'''
 
@@ -193,7 +204,7 @@ def model_page(m):
     others=''.join(f'<a class="mini" href="/modelos/{o["slug"]}/"><img src="/img/{o["slug"]}/cut.png" alt="" loading="lazy" width="900" height="500"><span>{o["name"]}</span></a>' for o in M if o['slug']!=slug)
     more=f'<section class="sec sec--tight"><div class="wrap"><div class="sec__h"><h2>Otros Zontes</h2></div><div class="minis">{others}</div></div></section>'
     gjson=json.dumps({'fotos':[f['id'] for f in md['fotos']],'detalle':[f['id'] for f in md['detalle']],'carousel':[f['id'] for f in fotos],'colors':cols,'frames':frames,'name':m['name']})
-    html_=head(f'{m["name"]} · {m["tag"]} · Zontes Chile',m['lead'],extra_style=style,body_cls='model')+header('/modelos/')+hero+carousel+vsec+ficha+gal+quote_section(slug,f'/img/{slug}/cut.png')+more+footer().replace('<script src="/js/app.js" defer></script>',f'<script>window.MODEL={gjson}</script><script src="/js/app.js" defer></script>')
+    html_=head(f'{m["name"]} · {m["tag"]} · Zontes Chile',m['lead'],extra_style=style,body_cls='model')+header('/modelos/')+hero+carousel+vsec+ficha+gal+quote_section(slug)+more+footer().replace('<script src="/js/app.js" defer></script>',f'<script>window.MODEL={gjson}</script><script src="/js/app.js" defer></script>')
     w(f'modelos/{slug}/index.html',html_)
 
 def models_index():
@@ -329,9 +340,7 @@ def contact():
 <article class="ccard"><h3>{ic("pin","ic--h")}Sucursal Lira</h3><p>Lira 669, Santiago</p><p><a href="mailto:motocicletaslira1@imoto.cl">motocicletaslira1@imoto.cl</a><br><a href="mailto:richard.meneses@imoto.cl">richard.meneses@imoto.cl</a></p><p>+562 2916 7931 / +569 6907 0930</p></article>
 </div></section>'''
     body=body.replace('href="tel:+disabled"','href="tel:+56229167889"')
-    side=f'<figure class="ctf rv"><img src="/img/zt350-gk/g/10.webp" alt="Motociclista junto a una Zontes ZT350-GK al atardecer" loading="lazy"><figcaption><h2>Escríbenos</h2><p>Cuéntanos qué modelo te interesa y tu región. Tu mensaje llega a Imoto, importador oficial de Zontes en Chile.</p></figcaption></figure>'
-    form=quote_section(None,None).replace('<div class="quote__head"><h2>Cotiza tu Zontes</h2>\n</div>',side).replace('Enviar cotización','Enviar mensaje')
-    assert 'class="ctf' in form
+    form=quote_section(None,'/img/zt350-gk/g/10.webp','Escríbenos','Cuéntanos qué modelo te interesa y tu región. Tu mensaje llega a Imoto, importador oficial de Zontes en Chile.','Enviar mensaje')
     w('contacto/index.html',head('Contacto · Zontes Chile','Contacto de Importadora Imoto: ventas, repuestos y postventa Zontes en Chile.')+header('/contacto/')+body+form+footer())
 
 def derechos():

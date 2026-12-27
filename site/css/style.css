@@ -219,8 +219,15 @@ sup a{color:var(--acc);text-decoration:none;font-weight:700}
 .ccard{flex:1 1 300px;transition:translate .25s,box-shadow .25s}
 .ccard:hover{translate:0 -4px;box-shadow:0 14px 30px rgb(20 22 26/.1)}
 .ctf{position:relative;margin:0;align-self:stretch;min-height:380px;border-radius:20px;overflow:hidden;color:#fff;background:#14161a}
-.ctf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.ctf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ctf figcaption{position:absolute;inset:auto 0 0;padding:80px 28px 28px;background:linear-gradient(0deg,rgb(10 12 16/.92),transparent)}
 .ctf h2{color:#fff;margin:0 0 .3em}
 .ctf p{margin:0;max-width:44ch}
 @media(prefers-reduced-motion:reduce){.ccard{transition:none}}
+
+.quote{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.quote .form{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+.quote .form>label:nth-of-type(n+5),.quote .form>button,.quote .form>.form__note{grid-column:1/-1}
+.ctf--cut img{object-fit:contain;padding:32px 24px 190px}
+@media(max-width:860px){.quote{grid-template-columns:minmax(0,1fr)}.ctf{min-height:0;aspect-ratio:4/3}}
+@media(max-width:560px){.quote .form{grid-template-columns:1fr}.ctf{aspect-ratio:1}.ctf figcaption{padding:48px 18px 18px}.ctf figcaption p{font-size:.95rem}}
