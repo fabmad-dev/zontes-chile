@@ -146,3 +146,9 @@ def main():
         print(slug,len(fotos),len(det))
     json.dump(meta,open(R+'data/media.json','w'),ensure_ascii=False,indent=1)
 if __name__=='__main__': main()
+
+# miniaturas del menú
+import glob
+from PIL import Image
+for f in glob.glob('/Users/ansokbeatz/Documents/AI Projects/Zontes/site/img/*/cut.png'):
+    im=Image.open(f).convert('RGBA'); im.thumbnail((200,200)); im.save(f[:-7]+'thumb.webp',quality=82)

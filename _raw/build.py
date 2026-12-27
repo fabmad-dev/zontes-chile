@@ -72,8 +72,20 @@ def head(title,desc,path='/',extra_style='',body_cls=''):
 <body class="{body_cls}">{sprite()}<a class="skip" href="#main">Saltar al contenido</a>'''
 
 NAV=[('/','Inicio'),('/modelos/','Modelos'),('/distribuidores/','Distribuidores'),('/mantenciones/','Mantenciones'),('/nosotros/','Nosotros'),('/contacto/','Contacto')]
+MENU=[('Adventure',['zt703-f','zt368t-g','zt350-t2']),('Sport',['zt703-rr']),('Scooter',['zt368t-e','zt350t-e','zt350t-m']),('Naked y Scrambler',['zt350-gk','zt200-z2','zt200-u1','zt200-g1'])]
+def mega():
+    def bike(s):
+        m=BYSLUG[s]
+        return f'<li><a href="/modelos/{s}/"><img src="/img/{s}/thumb.webp" alt="" loading="lazy" width="200" height="111"><span><strong>{m["name"]}</strong><small>{m.get("price") or m["tag"]}</small></span></a></li>'
+    cols=''.join(f'<div><p>{t}</p><ul>{"".join(map(bike,l))}</ul></div>' for t,l in MENU)
+    return f'<div class="mega" id="mega"><div class="wrap mega__grid">{cols}</div><div class="wrap mega__all"><a href="/modelos/">Ver todos y comparar {ARROW}</a></div></div>'
+
 def header(cur):
-    items=''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if h==cur or (h!="/" and cur.startswith(h)) else ""}>{n}</a></li>' for h,n in NAV)
+    def li(h,n):
+        a=f'<a href="{h}"{" aria-current=\"page\"" if h==cur or (h!="/" and cur.startswith(h)) else ""}>{n}</a>'
+        if h!='/modelos/': return f'<li>{a}</li>'
+        return f'<li class="has-mega">{a}<button type="button" class="mtog" aria-expanded="false" aria-controls="mega" aria-label="Ver las motos"></button>{mega()}</li>'
+    items=''.join(li(*x) for x in NAV)
     return f'''<header class="hdr" id="top"><div class="wrap hdr__in">
 <a class="logo" href="/" aria-label="Zontes Chile, inicio"><img src="/img/logo-zontes.png" width="147" height="26" alt="Zontes"><em>Chile</em></a>
 <nav class="nav" id="nav" aria-label="Principal"><ul>{items}</ul>

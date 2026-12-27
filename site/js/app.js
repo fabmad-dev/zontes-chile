@@ -5,7 +5,15 @@ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- menú móvil ---- */
 const burger=$('#burger'),nav=$('#nav'),scrim=$('#scrim');
-function menu(open){burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');nav.classList.toggle('is-open',open);scrim.hidden=!open;document.body.style.overflow=open?'hidden':''}
+const tog=$('.mtog'),li=tog?.parentElement;
+function mega(o){if(!tog)return;tog.setAttribute('aria-expanded',o);li.classList.toggle('is-open',o)}
+const desk=matchMedia('(min-width:1121px)');
+tog?.addEventListener('click',e=>mega(desk.matches&&e.pointerType==='mouse'||!li.classList.contains('is-open')));
+li?.addEventListener('pointerenter',e=>{if(desk.matches&&e.pointerType==='mouse')mega(true)});
+li?.addEventListener('pointerleave',e=>{if(desk.matches&&e.pointerType==='mouse')mega(false)});
+li?.addEventListener('focusout',e=>{if(desk.matches&&!li.contains(e.relatedTarget))mega(false)});
+addEventListener('click',e=>{if(li&&!li.contains(e.target))mega(false)});
+function menu(open){if(!open)mega(false);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');nav.classList.toggle('is-open',open);scrim.hidden=!open;document.body.style.overflow=open?'hidden':''}
 burger?.addEventListener('click',()=>menu(burger.getAttribute('aria-expanded')!=='true'));
 scrim?.addEventListener('click',()=>menu(false));
 nav?.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
