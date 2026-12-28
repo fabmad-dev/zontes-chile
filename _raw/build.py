@@ -115,7 +115,7 @@ def price_html(m):
 
 VMODEL={'zt703-f':[('nQdR5VwVYWg',0,'ZT703F SuperAdventure','IMOTO')],'zt350t-e':[('XjHG2qu8kYY',0,'ZT350T-E','IMOTO')],'zt350-gk':[('ww9ZlaYYXLY',0,'ZT350 GK','IMOTO')]}
 def vid_card(i,t,n,a):
-    return f'<figure class="vid"><button type="button" class="vid__btn" data-yt="{i}" data-t="{t}" aria-label="Reproducir video: {n}"><img src="https://i.ytimg.com/vi/{i}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vid__play" aria-hidden="true"></span></button><figcaption><strong>{n}</strong><span>{a}</span></figcaption></figure>'
+    return f'<figure class="vid"><button type="button" class="vid__btn" data-yt="{i}" data-t="{t}" aria-label="Reproducir video: {n}"><img src="https://i.ytimg.com/vi/{i}/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="vid__play" aria-hidden="true"></span></button><figcaption><strong>{n}</strong><span>{a}</span></figcaption></figure>'
 def card(m):
     return f'''<article class="mcard" style="--acc:{m["pal"]["acc"]};--panel:{m["pal"]["panel"]}">
 <a class="mcard__img" href="/modelos/{m["slug"]}/" aria-label="Ver {m["name"]}"><img src="/img/{m["slug"]}/cut.png" alt="{m["name"]}" loading="lazy" width="900" height="500">{'<span class="badge360">360° · arrastra para girar</span>' if MEDIA[m["slug"]].get("frames") else ''}</a>
